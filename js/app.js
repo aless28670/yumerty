@@ -411,7 +411,9 @@ function addMistake(mode, bankIdx, chosenOrigIdx) {
   const all = getAllMistakes();
   const list = all[mode] || [];
   const existing = list.findIndex(m => m.bankIdx === bankIdx);
-  const entry = { bankIdx, chosenOrigIdx, ts: Date.now() };
+  const src = (QUESTIONS[mode] || [])[bankIdx];
+  // e = début de l'énoncé : permet de retrouver la question si un déploiement décale les indices.
+  const entry = { bankIdx, chosenOrigIdx, ts: Date.now(), e: src && src.q ? String(src.q).slice(0, 80) : undefined };
   if (existing >= 0) list[existing] = entry;
   else list.push(entry);
   all[mode] = list;
@@ -1571,10 +1573,19 @@ function resumeActiveSession() {
   /* Une session sauvegardée contient les questions telles qu'elles étaient au moment de
      l'enregistrement. On y réinjecte la photo depuis la banque : sans cela, une série
      commencée avant l'ajout des questions illustrées resterait sans image jusqu'à sa fin. */
+  /* ⚠️ Les banques sont indexées par position : un déploiement qui ajoute ou retire des questions
+     décale les indices. On ne reprend donc la photo QUE de la même question (même énoncé), retrouvée
+     par son texte si elle a bougé ; sinon on garde ce que la session avait enregistré. */
   const banque = QUESTIONS[s.mode] || [];
   state.questions = (s.questions || []).map(q => {
-    const src = banque[q.bankIndex];
-    return src ? { ...q, img: src.img, imgAlt: src.imgAlt } : q;
+    let src = banque[q.bankIndex];
+    if (!src || src.q !== q.q) {
+      const j = banque.findIndex(x => x && x.q === q.q);
+      if (j < 0) return q;
+      src = banque[j];
+      q = { ...q, bankIndex: j };
+    }
+    return src.img ? { ...q, img: src.img, imgAlt: src.imgAlt } : q;
   });
   state.index = Math.min(s.index || 0, state.questions.length - 1);
   state.answers = Array.isArray(s.answers) ? s.answers : [];
@@ -1946,6 +1957,17 @@ function renderMistake() {
 
   const m = mv.list[mv.index];
   const bank = QUESTIONS[m.mode] || [];
+  /* La banque a pu être décalée par un déploiement : si l'énoncé enregistré ne correspond plus,
+     on retrouve la question par son texte (même langue) et on met l'erreur enregistrée à jour. */
+  if (m.e && bank[m.bankIdx] && String(bank[m.bankIdx].q).slice(0, 80) !== m.e) {
+    const j = bank.findIndex(x => x && String(x.q).slice(0, 80) === m.e);
+    if (j >= 0) {
+      const all = getAllMistakes();
+      (all[m.mode] || []).forEach(x => { if (x.bankIdx === m.bankIdx && x.e === m.e) x.bankIdx = j; });
+      saveAllMistakes(all);
+      m.bankIdx = j;
+    }
+  }
   const q = bank[m.bankIdx];
   if (!q) {
     // Stored question no longer exists — drop it and re-render.
