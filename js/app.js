@@ -1627,8 +1627,19 @@ function renderQuestion() {
   if (figEl) {
     const imgEl = $("#question-image");
     figEl.hidden = !q.img;
-    if (q.img) { imgEl.src = q.img; imgEl.alt = q.imgAlt || ""; }
-    else { imgEl.removeAttribute("src"); imgEl.alt = ""; }
+    if (q.img) {
+      /* Réseau faible : si la photo échoue, on la redemande (2 essais, URL différente pour
+         contourner un échec mis en cache). Signalement du 27/11 « l'image n'apparaît pas ». */
+      let essais = 0;
+      imgEl.onerror = () => {
+        if (essais >= 2 || imgEl.getAttribute("data-src") !== q.img) return;
+        essais++;
+        setTimeout(() => { if (imgEl.getAttribute("data-src") === q.img) imgEl.src = q.img + "?r=" + essais; }, 800 * essais);
+      };
+      imgEl.setAttribute("data-src", q.img);
+      imgEl.src = q.img; imgEl.alt = q.imgAlt || "";
+    }
+    else { imgEl.onerror = null; imgEl.removeAttribute("data-src"); imgEl.removeAttribute("src"); imgEl.alt = ""; }
   }
 
   // Chapitre de la question (quand la matière est découpée en chapitres).
