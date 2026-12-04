@@ -480,7 +480,7 @@ const CURSUS = {
                 "modules": [
                   {
                     "id": "drainageExam1",
-                    "label": "Examen 1 — 3 propositions",
+                    "label": "Examen — 3 propositions",
                     "bankKey": "drainageExam1",
                     "optionCount": 3
                   }

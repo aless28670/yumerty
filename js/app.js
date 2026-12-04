@@ -272,6 +272,15 @@ function optionOrder(options, img) {
     return identite.sort((a, b) => Number(options[a].t) - Number(options[b].t));
   /* Idem pour des repères en LETTRE seule (« P », « Q »…) : ordre de l'annale conservé. */
   if (img && options.length && options.every(o => /^[A-Z]$/.test(String((o && o.t) || "").trim()))) return identite;
+  /* Repère précédé d'un même mot (« Cell a… Cell d », « Solution 1… Solution 4 ») : ordre du repère,
+     sinon la pastille A peut afficher « Cell d ». */
+  if (img && options.length) {
+    const m = options.map(o => String((o && o.t) || "").trim().match(/^(\S+)\s+([A-Za-z]|\d+)$/));
+    if (m.every(x => x && x[1].toLowerCase() === m[0][1].toLowerCase())) {
+      const cle = x => /^\d+$/.test(x[2]) ? Number(x[2]) : x[2].toLowerCase().charCodeAt(0);
+      return identite.sort((a, b) => cle(m[a]) - cle(m[b]));
+    }
+  }
   return shuffle(identite);
 }
 

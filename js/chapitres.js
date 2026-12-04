@@ -2275,6 +2275,18 @@ window.CHAPITRES = {
   {
    "id": 6,
    "nom": "Anatomie lymphatique : les membres"
+  },
+  {
+   "id": 7,
+   "nom": "La lymphe et les échanges capillaires"
+  },
+  {
+   "id": 8,
+   "nom": "Les œdèmes : étiologie et classification"
+  },
+  {
+   "id": 9,
+   "nom": "Les œdèmes : diagnostic, complications et traitement"
   }
  ],
  "orthese": [
@@ -4670,6 +4682,18 @@ window.CHAPITRES = {
 };
 
 window.PARTIES = {
+ "drainageExam1": [
+  {
+   "id": "mid",
+   "label": "Mid",
+   "chapitres": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "id": "final",
+   "label": "Final",
+   "chapitres": [7, 8, 9]
+  }
+ ],
  "ethiqueLegislation": [
   {
    "id": "mid",

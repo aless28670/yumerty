@@ -676,6 +676,9 @@ Object.assign(I18N.es, {
   "Anatomie lymphatique : tête et cou": "Anatomía linfática: cabeza y cuello",
   "Anatomie lymphatique : tronc": "Anatomía linfática: tronco",
   "Anatomie lymphatique : les membres": "Anatomía linfática: los miembros",
+  "La lymphe et les échanges capillaires": "La linfa y los intercambios capilares",
+  "Les œdèmes : étiologie et classification": "Los edemas: etiología y clasificación",
+  "Les œdèmes : diagnostic, complications et traitement": "Los edemas: diagnóstico, complicaciones y tratamiento",
 
   /* --- Orthèses et prothèses --- */
   "Généralités : orthèses et prothèses": "Generalidades: ortesis y prótesis",

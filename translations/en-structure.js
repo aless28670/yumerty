@@ -473,6 +473,9 @@ Object.assign(I18N.en, {
   "Anatomie lymphatique : tête et cou": "Lymphatic anatomy: head and neck",
   "Anatomie lymphatique : tronc": "Lymphatic anatomy: trunk",
   "Anatomie lymphatique : les membres": "Lymphatic anatomy: the limbs",
+  "La lymphe et les échanges capillaires": "Lymph and capillary exchange",
+  "Les œdèmes : étiologie et classification": "Oedema: aetiology and classification",
+  "Les œdèmes : diagnostic, complications et traitement": "Oedema: diagnosis, complications and treatment",
 
   /* --- Orthèses et prothèses --- */
   "Généralités : orthèses et prothèses": "Overview: orthoses and prostheses",
