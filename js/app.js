@@ -387,6 +387,7 @@ function getSeenProgress(mode) {
 }
 
 /* ----------- Active session save/resume ----------- */
+function langueCourante() { return typeof langueActuelle === "function" ? langueActuelle() : "fr"; }
 function saveActiveSession() {
   if (!state.mode || !state.questions.length) return;
   const snap = {
@@ -399,6 +400,7 @@ function saveActiveSession() {
     answers: state.answers,
     awaitingNext: state.awaitingNext,
     deadline: state.deadline || null,
+    langue: langueCourante(),
     ts: Date.now()
   };
   writeJSON(SESSION_KEY, snap);
@@ -1040,6 +1042,7 @@ function navigateTo(level, key) {
   if (level === "cursus") {
     // Reset state.nav to initial cursus selection screen
     state.nav = { cursus: null, year: null, programme: null, semester: null, matiere: null, level: "cursus" };
+    if (typeof definirCursusLangue === "function") definirCursusLangue(false);
     showScreen("home");
     return;
   }
@@ -1063,9 +1066,13 @@ function navigateTo(level, key) {
     state.nav.matiere = key;
   }
   state.nav.level = level;
+  /* Dentaire : jamais en français (anglais ou espagnol seulement). */
+  if (typeof definirCursusLangue === "function") definirCursusLangue(state.nav.cursus === "dentaire");
+  if (state.nav.cursus === "dentaire" && typeof exigerLangueDentaire === "function" && exigerLangueDentaire({ nav: state.nav })) return;
   showScreen("nav");
   renderNav();
 }
+window.ymEtatNav = () => state.nav;
 
 function backNav() {
   const lvl = state.nav.level;
@@ -1516,6 +1523,7 @@ function terminerSurChrono() {
 }
 
 function startMode(mode, length) {
+  if (/^dent/.test(mode) && typeof exigerLangueDentaire === "function" && exigerLangueDentaire({ nav: state.nav })) return;
   /* Dans une autre langue, le contenu de la banque arrive par un fichier
      séparé : on l'attend avant de tirer les questions. */
   if (window.chargerQcu && !window.qcuPret([mode])) {
@@ -1571,6 +1579,7 @@ function startMode(mode, length) {
 function resumeActiveSession() {
   const s = getActiveSession();
   if (!s) return;
+  if (/^dent/.test(s.mode) && typeof exigerLangueDentaire === "function" && exigerLangueDentaire({ reprendre: true })) return;
   if (window.chargerQcu && !window.qcuPret([s.mode])) {
     window.chargerQcu([s.mode]).then(resumeActiveSession);
     return;
@@ -1588,7 +1597,14 @@ function resumeActiveSession() {
   const banque = QUESTIONS[s.mode] || [];
   state.questions = (s.questions || []).map(q => {
     let src = banque[q.bankIndex];
-    if (!src || src.q !== q.q) {
+    /* Série commencée dans une autre langue : on recharge énoncé, propositions et justifications
+       depuis la banque dans la langue actuelle, sinon la suite de la série restait dans l'ancienne
+       langue (mélange). Seulement si la question à cet indice a la même bonne réponse. */
+    if (s.langue && s.langue !== langueCourante() && src && src.options && q.options &&
+        src.options.length === q.options.length &&
+        q.options.every(o => src.options[o.origIdx] && !!src.options[o.origIdx].correct === !!o.correct)) {
+      q = { ...q, q: src.q, options: q.options.map(o => ({ ...o, t: src.options[o.origIdx].t, j: src.options[o.origIdx].j })) };
+    } else if (!src || src.q !== q.q) {
       const j = banque.findIndex(x => x && x.q === q.q);
       if (j < 0) return q;
       src = banque[j];
@@ -2438,6 +2454,18 @@ renderHomeStats();
 updateResumeBanner();
 if (typeof renderSelecteurLangue === "function") renderSelecteurLangue();
 if (typeof appliquerTraductions === "function") appliquerTraductions();
+/* Retour après un changement de langue (choisi, ou imposé en dentaire) : même écran qu'avant. */
+(function retourApresLangue() {
+  const r = typeof lireRetour === "function" ? lireRetour() : null;
+  if (!r) return;
+  if (r.reprendre) { resumeActiveSession(); return; }
+  const n = r.nav;
+  if (!n || !n.cursus || !n.level || n.level === "cursus" || !CURSUS[n.cursus] || cursusVerrouille(n.cursus)) return;
+  state.nav = { cursus: n.cursus, year: n.year || null, programme: n.programme || null, semester: n.semester || null, matiere: n.matiere || null, level: n.level };
+  if (typeof definirCursusLangue === "function") definirCursusLangue(n.cursus === "dentaire");
+  showScreen("nav");
+  try { renderNav(); } catch (e) { navigateTo("cursus"); }
+})();
 brancherSignalement();
 /* L'œil du chronomètre : écouteur direct plutôt que délégué, pour qu'un clic dessus ne
    puisse jamais être confondu avec un clic sur une proposition. */

@@ -574,10 +574,39 @@ function appliquerTraductions(racine) {
 /* Alias : dans app.js, une fonction locale emploie déjà « t » comme nom de variable. */
 function traduire(x) { return t(x); }
 
+/* Dentaire : QCU rédigés en anglais et traduits en espagnol, JAMAIS en français (décision
+   d'Alessandro, 04/12/2026). Dans le cursus dentaire le bouton FR disparaît, et un visiteur
+   en français qui y entre passe en anglais — sinon il voyait une interface française autour
+   de questions anglaises. Le kiné garde ses trois langues. */
+const LANGUES_DENTAIRE = ["en", "es"];
+let CURSUS_DENTAIRE = false;
+const CLE_RETOUR = "yumerty_retour";
+function definirCursusLangue(dentaire) {
+  if (CURSUS_DENTAIRE === !!dentaire) return;
+  CURSUS_DENTAIRE = !!dentaire;
+  renderSelecteurLangue();
+}
+/* Renvoie true si la page va se recharger en anglais (l'appelant s'arrête alors). */
+function exigerLangueDentaire(retour) {
+  if (!LANGUES_OUVERTES || langueActuelle() !== "fr") return false;
+  try { localStorage.setItem(CLE_LANGUE, "en"); } catch (e) { return false; }
+  if (langueActuelle() !== "en") return false;   // stockage refusé : pas de boucle de rechargement
+  try { sessionStorage.setItem(CLE_RETOUR, JSON.stringify(retour || {})); } catch (e) {}
+  location.reload();
+  return true;
+}
+function lireRetour() {
+  try { const r = sessionStorage.getItem(CLE_RETOUR); sessionStorage.removeItem(CLE_RETOUR); return r ? JSON.parse(r) : null; }
+  catch (e) { return null; }
+}
+
 function changerLangue(l) {
   if (!LANGUES_OUVERTES) return;
   if (!LANGUES[l] || !LANGUES[l].pret) return;
+  if (CURSUS_DENTAIRE && !LANGUES_DENTAIRE.includes(l)) return;
   try { localStorage.setItem(CLE_LANGUE, l); } catch (e) {}
+  /* On garde l'écran de navigation où l'on était (sinon retour à l'accueil). */
+  try { if (window.ymEtatNav) sessionStorage.setItem(CLE_RETOUR, JSON.stringify({ nav: window.ymEtatNav() })); } catch (e) {}
   location.reload();   // le plus sûr : tout l'écran est reconstruit dans la langue choisie
 }
 
@@ -586,7 +615,7 @@ function renderSelecteurLangue() {
   if (!hote) return;
   if (!LANGUES_OUVERTES) { hote.hidden = true; hote.innerHTML = ""; return; }
   const courante = langueActuelle();
-  hote.innerHTML = languesPretes().map(l =>
+  hote.innerHTML = languesPretes().filter(l => !CURSUS_DENTAIRE || LANGUES_DENTAIRE.includes(l.code)).map(l =>
     `<button type="button" class="lang-btn${l.code === courante ? " is-active" : ""}"
              data-langue="${l.code}" lang="${l.code}"
              aria-label="${l.nom}"${l.code === courante ? ' aria-current="true"' : ""}>${l.abbr}</button>`
