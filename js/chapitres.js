@@ -1236,7 +1236,7 @@ window.CHAPITRES = {
   },
   {
    "id": 2,
-   "nom": "Douleur chirurgie, anéthésie"
+   "nom": "Douleur, chirurgie et anesthésie"
   },
   {
    "id": 3,
@@ -1252,7 +1252,7 @@ window.CHAPITRES = {
   },
   {
    "id": 6,
-   "nom": "Infection locale et generalisée"
+   "nom": "Infection locale et généralisée"
   },
   {
    "id": 7,
@@ -1300,11 +1300,11 @@ window.CHAPITRES = {
   },
   {
    "id": 18,
-   "nom": "F Vieillissement du cartilage articulaire. Arthrose"
+   "nom": "Vieillissement du cartilage articulaire, arthrose"
   },
   {
    "id": 19,
-   "nom": "F arthrite aiguë. autres arthropathies"
+   "nom": "Arthrite aiguë, autres arthropathies"
   },
   {
    "id": 20,
@@ -1316,7 +1316,7 @@ window.CHAPITRES = {
   },
   {
    "id": 22,
-   "nom": "F Pathologie des nerfs périphériques"
+   "nom": "Pathologie des nerfs périphériques"
   },
   {
    "id": 23,
@@ -1324,7 +1324,7 @@ window.CHAPITRES = {
   },
   {
    "id": 24,
-   "nom": "F cervicale. anatomie & radiologie"
+   "nom": "Rachis cervical : anatomie et radiologie"
   },
   {
    "id": 25,
@@ -1340,7 +1340,7 @@ window.CHAPITRES = {
   },
   {
    "id": 28,
-   "nom": "COLONNE THORACO-lombaire. ANATOMIE & RADIOLOGIE"
+   "nom": "Rachis thoraco-lombaire : anatomie et radiologie"
   },
   {
    "id": 29,
@@ -1348,7 +1348,7 @@ window.CHAPITRES = {
   },
   {
    "id": 30,
-   "nom": "F Douleur lombaire . Hernies discales"
+   "nom": "Douleur lombaire, hernies discales"
   },
   {
    "id": 31,
