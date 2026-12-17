@@ -466,6 +466,28 @@ const I18N = {
    --------------------------------------------------------- */
 const CLE_LANGUE = "yumerty_langue";
 
+/* THÈMES D'ACCUEIL (17/12/2026, décision d'Alessandro) : un NOUVEAU visiteur commence par
+   l'accueil dentaire, en anglais ; ensuite son choix de cursus (yumerty_dernier_cursus, js/app.js)
+   et de langue (yumerty_langue) est retenu. ⚠️ PRIVÉ : THEMES_ACCUEIL reste à false tant
+   qu'Alessandro n'a pas dit « oui ». Aperçu sans publier : localStorage.yumerty_apercu_themes = "1". */
+const THEMES_ACCUEIL = true;
+function themesAccueilActifs() {
+  if (THEMES_ACCUEIL) return true;
+  try { return localStorage.getItem("yumerty_apercu_themes") === "1"; } catch (e) { return false; }
+}
+/* Habitué d'avant les thèmes : il n'a pas de cursus retenu, mais un historique de questions.
+   On en déduit son cursus (banques « dent… » = dentaire) pour ne pas le basculer en dentaire anglais. */
+function cursusDeLHistorique() {
+  try {
+    let dent = 0, kine = 0;
+    ["yumerty_seen_v1", "neuro_question_stats", "yumerty_mistakes_v1"].forEach(k => {
+      const o = JSON.parse(localStorage.getItem(k) || "{}");
+      Object.keys(o && typeof o === "object" ? o : {}).forEach(b => { if (/^dent/.test(b)) dent++; else kine++; });
+    });
+    return dent || kine ? (dent > kine ? "dentaire" : "kine") : null;
+  } catch (e) { return null; }
+}
+
 /* Tant que la traduction n'est pas complète (interface, matières, chapitres ET la
    totalité des QCU), le site ne propose qu'une langue : afficher un choix mènerait à
    un site à moitié traduit. Le français et l'espagnol étant complets — interface,
@@ -473,12 +495,31 @@ const CLE_LANGUE = "yumerty_langue";
    Seules les langues marquées « pret » dans LANGUES apparaissent. */
 const LANGUES_OUVERTES = true;
 
+/* Première visite avec les thèmes : on fixe une fois pour toutes le cursus et la langue de départ.
+   - appareil déjà venu (identifiant anonyme ym_vid, cursus ym_cursus noté depuis le 20/11, langue
+     choisie ou historique de questions) : il garde ce qu'il avait — son cursus, sinon kiné, et sa langue ;
+   - appareil jamais venu : accueil dentaire, en anglais.
+   Ensuite seuls ses propres choix comptent (clic sur un cursus, sélecteur de langue). */
+(function premiereVisiteThemes() {
+  if (!themesAccueilActifs()) return;
+  try {
+    if (localStorage.getItem("yumerty_dernier_cursus")) return;
+    const ancien = localStorage.getItem("ym_cursus");
+    const historique = cursusDeLHistorique();
+    const dejaVenu = !!(localStorage.getItem("ym_vid") || localStorage.getItem(CLE_LANGUE) || ancien || historique);
+    const c = ancien === "kine" || ancien === "dentaire" ? ancien : historique || (dejaVenu ? "kine" : "dentaire");
+    localStorage.setItem("yumerty_dernier_cursus", c);
+    if (!localStorage.getItem(CLE_LANGUE)) localStorage.setItem(CLE_LANGUE, c === "dentaire" ? "en" : "fr");
+  } catch (e) {}
+})();
+
 function langueActuelle() {
   if (!LANGUES_OUVERTES) return "fr";
   try {
     const l = localStorage.getItem(CLE_LANGUE);
     if (l && LANGUES[l] && LANGUES[l].pret) return l;
   } catch (e) {}
+  // Nouveau visiteur : anglais avec les thèmes d'accueil (accueil dentaire par défaut), sinon français.
   return "fr";
 }
 

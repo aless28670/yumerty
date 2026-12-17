@@ -204,6 +204,11 @@ td.enonce,td.msgs{white-space:normal;min-width:220px;max-width:420px}
 .boite button{width:100%;padding:13px;border:0;border-radius:12px;background:var(--encre);color:#fbf9f4;font:700 15px 'Hanken Grotesk',sans-serif;cursor:pointer}
 .boite button:hover{opacity:.88} .boite button[disabled]{opacity:.5;cursor:default}
 .err{background:var(--mal-voile);color:#8a3a26;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:var(--e3);text-align:left}
+.sig-mat { font-weight: 600; white-space: nowrap; }
+.sig-cur { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 11.5px; font-weight: 600; padding: 2px 7px 2px 5px; border-radius: 999px; white-space: nowrap; }
+.sig-cur svg { flex: none; }
+.sig-kine { background: #b9763f22; color: #965c2d; }
+.sig-dentaire { background: #5a8a4e22; color: #3f6b36; }
 </style>
 </head>
 <body>
@@ -561,7 +566,7 @@ try {
         var mats = an.semesters[sm].matieres || {};
         Object.keys(mats).forEach(function (m) {
           (mats[m].modules || []).forEach(function (mod) {
-            if (mod.bankKey && !MATIERES[mod.bankKey]) MATIERES[mod.bankKey] = { nom: mats[m].label, cursus: cur.short || cur.label, annee: an.label || a };
+            if (mod.bankKey && !MATIERES[mod.bankKey]) MATIERES[mod.bankKey] = { nom: mats[m].label, cursus: cur.short || cur.label, cle: c, annee: an.label || a };
           });
         });
       });
@@ -570,6 +575,22 @@ try {
 } catch (e) {}
 var aSoi = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined; };   // jamais une valeur héritée
 function matiere(b) { return aSoi(MATIERES, b) || { nom: b, cursus: "Autre", annee: "—" }; }
+/* Cellule « Matière » des signalements : le nom de la matière, et en dessous une icône
+   dent (dentaire) ou colonne (kiné). Une banque fusionnée (ex. ortheseExam2) prend le nom
+   de la matière qui la contient ; une banque inconnue garde sa clé. */
+var ICONES_CURSUS = {
+  dentaire: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3.5c-2.5 0-4 2-4 4.6 0 2.4 1.2 3.8 1.8 6.2.6 2.6.9 6.2 2.6 6.2 1.6 0 1.6-4.3 2.4-5.8.4-.8.8-1 1.2-1s.8.2 1.2 1c.8 1.5.8 5.8 2.4 5.8 1.7 0 2-3.6 2.6-6.2.6-2.4 1.8-3.8 1.8-6.2 0-2.6-1.5-4.6-4-4.6-1.7 0-2.6 1-4 1s-2.3-1-4-1z"/></svg>',
+  kine: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="8" y="2.5" width="8" height="4" rx="1.6"/><rect x="8.5" y="9.75" width="7" height="4" rx="1.6"/><rect x="9" y="17" width="6" height="4" rx="1.6"/><path d="M12 6.5v3.25M12 13.75v3.25"/></svg>'
+};
+var FUSIONS = { ortheseExam2: "orthese" };
+function celluleMatiere(b) {
+  var m = aSoi(MATIERES, b) || aSoi(MATIERES, aSoi(FUSIONS, b) || "");
+  if (!m) return '<td>' + esc(b || "—") + '</td>';
+  var c = m.cle === "dentaire" ? "dentaire" : m.cle === "kine" ? "kine" : "";
+  return '<td><div class=sig-mat>' + esc(m.nom) + '</div>'
+    + (c ? '<div class="sig-cur sig-' + c + '">' + ICONES_CURSUS[c] + '<span>' + (c === "dentaire" ? "Dentaire" : "Kiné") + ' · ' + esc(m.annee) + '</span></div>' : '')
+    + '</td>';
+}
 var SOURCES = { direct: "Accès direct", instagram: "Instagram", google: "Google", facebook: "Facebook", tiktok: "TikTok", whatsapp: "WhatsApp", snapchat: "Snapchat", youtube: "YouTube", bing: "Bing", duckduckgo: "DuckDuckGo", x: "X (Twitter)", linktree: "Linktree", canvas: "Canvas" };
 var LANGUES = { fr: "Français", es: "Espagnol", en: "Anglais" };
 function source(s) { return aSoi(SOURCES, s) || s; }
@@ -978,7 +999,7 @@ function peindreSignalements(d) {
   corps.innerHTML = l.map(function (e) {
     var msgs = (e.msgs || []).filter(function (m) { return m && m.m; });
     return '<tr' + (e.traite ? ' class=traite' : '') + '>'
-      + '<td>' + esc(e.b || "") + '</td>'
+      + celluleMatiere(e.b)
       + '<td class=enonce>' + esc(e.q || "") + '</td>'
       + '<td class=mut>' + esc(e.c || "—") + '</td>'
       + '<td class=compte>' + nb(e.n || 1) + '</td>'

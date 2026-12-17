@@ -234,6 +234,7 @@ function showScreen(name) {
   try { window.scrollTo(0, 0); } catch (e) {}
   if (name === "home") {
     renderCursusList();
+    appliquerThemeAccueil();
     updateResumeBanner();
   }
   /* Chaque écran est reconstruit en français puis traduit : une chaîne oubliée
@@ -1103,6 +1104,57 @@ function backFromQuiz() {
 }
 
 /* Render the cursus selection grid on the home page. */
+/* =========================================================
+   THÈMES D'ACCUEIL kiné / dentaire (17/12/2026)
+   Le site retient le dernier cursus choisi : au retour ou au rechargement, l'accueil prend
+   le thème de ce cursus (dentaire : molaire + fauteuil, carte Dentaire en premier ;
+   un nouveau visiteur commence en dentaire et en anglais — voir js/i18n.js ;
+   kiné : colonne aux mêmes tons). La langue, elle, est déjà retenue (yumerty_langue).
+   ⚠️ PRIVÉ : l'interrupteur THEMES_ACCUEIL est dans js/i18n.js (chargé avant).
+   ========================================================= */
+const CLE_DERNIER_CURSUS = "yumerty_dernier_cursus";
+const GIF_VIDE = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+function dernierCursus() {
+  try { const c = localStorage.getItem(CLE_DERNIER_CURSUS); if (c && CURSUS[c]) return c; } catch (e) {}
+  return cursusDeLHistorique() || "dentaire";   // habitué : son cursus ; nouveau visiteur : dentaire
+}
+function retenirCursus(c) {
+  try { if (c && CURSUS[c]) localStorage.setItem(CLE_DERNIER_CURSUS, c); } catch (e) {}
+}
+function appliquerThemeAccueil() {
+  const home = document.getElementById("screen-home");
+  if (!home) return;
+  const actif = themesAccueilActifs();
+  const dent = actif && dernierCursus() === "dentaire";
+  home.classList.toggle("theme-kine", actif && !dent);
+  home.classList.toggle("theme-dentaire", dent);
+  /* Fond : la colonne d'origine (thèmes éteints), la colonne aux tons de la molaire (kiné),
+     ou la molaire (dentaire). Le <picture> garde son <source> réservé aux écrans ≥ 981 px. */
+  const fond = home.querySelector(".spine-bg");
+  const src = fond && fond.querySelector("source");
+  if (src) {
+    if (!src.dataset.origine) src.dataset.origine = src.getAttribute("srcset");
+    const voulu = !actif ? src.dataset.origine
+      : dent ? "images/theme/molaire.webp?v=1" : "images/theme/colonne.webp?v=1";
+    if (src.getAttribute("srcset") !== voulu) src.setAttribute("srcset", voulu);
+  }
+  let fauteuil = home.querySelector(".fauteuil-bg");
+  if (dent && !fauteuil && fond) {
+    fauteuil = document.createElement("picture");
+    fauteuil.className = "fauteuil-bg";
+    fauteuil.setAttribute("aria-hidden", "true");
+    fauteuil.innerHTML = `<source media="(min-width: 981px)" srcset="images/theme/fauteuil.webp?v=1" type="image/webp">
+      <img src="${GIF_VIDE}" alt="" decoding="async">`;
+    fond.after(fauteuil);
+  } else if (!dent && fauteuil) {
+    fauteuil.remove();
+  }
+  // Carte du cursus retenu en premier.
+  const liste = document.getElementById("cursus-list");
+  const carteDent = liste && liste.querySelector('[data-cursus="dentaire"]');
+  if (dent && carteDent) liste.prepend(carteDent);
+}
+
 function renderCursusList() {
   const root = document.getElementById("cursus-list");
   if (!root) return;
@@ -2293,6 +2345,7 @@ document.addEventListener("click", (e) => {
        ici, au clic sur la carte, et nulle part ailleurs : navigateTo("years") est aussi appelé
        avec une valeur de repli, qui rangerait d'office un dentaire en kiné. */
     try { if (window.__ymTrack && !cursusVerrouille(cursusBtn.dataset.cursus)) window.__ymTrack("cursus", cursusBtn.dataset.cursus); } catch (err) {}
+    retenirCursus(cursusBtn.dataset.cursus);
     navigateTo("years", cursusBtn.dataset.cursus);
     return;
   }
@@ -2450,6 +2503,7 @@ function updateResumeBanner() {
 
 /* ----------- Init ----------- */
 renderCursusList();
+appliquerThemeAccueil();
 renderHomeStats();
 updateResumeBanner();
 if (typeof renderSelecteurLangue === "function") renderSelecteurLangue();
