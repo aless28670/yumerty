@@ -2838,7 +2838,7 @@ h1#nav-title{overflow-wrap:break-word}
 @media (max-width:600px){ h1#nav-title{font-size:clamp(28px,8.6vw,38px) !important;line-height:1.06} }
 
 /* =========================================================
-   THÈMES D'ACCUEIL kiné / dentaire — inactifs tant que THEMES_ACCUEIL = false (js/app.js)
+   THÈMES D'ACCUEIL kiné / dentaire — interrupteur THEMES_ACCUEIL dans js/i18n.js
    ========================================================= */
 /* Dentaire : la molaire occupe le haut de l'accueil (au lieu de toute la hauteur),
    le fauteuil prend la suite jusqu'en bas. */
@@ -2873,3 +2873,30 @@ h1#nav-title{overflow-wrap:break-word}
 @media (max-width: 980px) {
   .fauteuil-bg { display: none; }
 }
+
+/* Mes erreurs : retirer une question sans la refaire, ou tout effacer (17/12/2026). Discret :
+   c'est une porte de sortie, pas l'action principale de l'écran. */
+.mistakes-erase {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 14px;
+}
+.mistakes-erase[hidden] { display: none; }
+.mistakes-erase-btn {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 6px 4px;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.mistakes-erase-btn:hover { color: var(--text); }
+.mistakes-erase-btn:disabled { opacity: .4; cursor: default; text-decoration: none; }
+.mistakes-erase-all { color: #b4533a; }
+.mistakes-erase-all:hover { color: #8f3a24; }

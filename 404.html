@@ -36,7 +36,7 @@
   <!-- Polices servies par le site (fonts/), préchargées : aucune attente d'un autre serveur au lancement. -->
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=66">
+  <link rel="stylesheet" href="styles.css?v=67">
 </head>
 <body>
 
@@ -401,6 +401,13 @@
           <button class="btn btn-primary" id="btn-mistake-next" disabled>Suivante →</button>
         </div>
 
+        <!-- Retirer sans refaire (demande d'Alessandro, 17/12/2026) : certains élèves ne veulent
+             plus voir une erreur, ou plus de pastille du tout, sans tout refaire. -->
+        <div class="mistakes-erase" id="mistakes-erase">
+          <button type="button" class="mistakes-erase-btn" id="btn-mistake-remove">Retirer cette question de mes erreurs</button>
+          <button type="button" class="mistakes-erase-btn mistakes-erase-all" id="btn-mistakes-clear">Tout effacer</button>
+        </div>
+
         <p class="mistakes-empty" id="mistakes-empty" hidden>
           Plus aucune erreur en attente. Bravo !
         </p>
@@ -437,12 +444,12 @@
 
   </main>
 
-  <script src="js/i18n.js?v=21"></script>
+  <script src="js/i18n.js?v=22"></script>
   <script src="js/catalogue.js?v=0908d39280"></script>
   <script src="js/qcu-loader.js?v=2"></script>
   <script src="js/chapitres.js?v=40"></script>
   <script src="js/cursus.js?v=104"></script>
-  <script src="js/app.js?v=130"></script>
+  <script src="js/app.js?v=131"></script>
   <script src="js/track.js?v=13" defer></script>
 </body>
 </html>

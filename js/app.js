@@ -1110,7 +1110,7 @@ function backFromQuiz() {
    le thème de ce cursus (dentaire : molaire + fauteuil, carte Dentaire en premier ;
    un nouveau visiteur commence en dentaire et en anglais — voir js/i18n.js ;
    kiné : colonne aux mêmes tons). La langue, elle, est déjà retenue (yumerty_langue).
-   ⚠️ PRIVÉ : l'interrupteur THEMES_ACCUEIL est dans js/i18n.js (chargé avant).
+   L'interrupteur THEMES_ACCUEIL est dans js/i18n.js (chargé avant) ; en ligne depuis le 17/12/2026.
    ========================================================= */
 const CLE_DERNIER_CURSUS = "yumerty_dernier_cursus";
 const GIF_VIDE = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
@@ -2030,6 +2030,7 @@ function renderMistake() {
     if (consigne) consigne.hidden = true;
     if (empty) empty.hidden = false;
     if (actions) actions.style.display = "none";
+    const effacer0 = $("#mistakes-erase"); if (effacer0) effacer0.hidden = true;
     $("#mistakes-current").textContent = "0";
     $("#mistakes-total").textContent = "0";
     return;
@@ -2039,6 +2040,8 @@ function renderMistake() {
   if (consigne) consigne.hidden = false;
   if (empty) empty.hidden = true;
   if (actions) actions.style.display = "";
+  const effacer = $("#mistakes-erase"); if (effacer) effacer.hidden = false;
+  const retirer = $("#btn-mistake-remove"); if (retirer) retirer.disabled = false;
 
   if (mv.index < 0) mv.index = 0;
   if (mv.index >= mv.list.length) mv.index = mv.list.length - 1;
@@ -2156,6 +2159,8 @@ function handleMistakeAnswer(chosenOrigIdx) {
 
   // If correct → remove from archive immediately AND from in-memory list
   if (correct) {
+    // Déjà retirée : le bouton « Retirer » viserait sinon la question SUIVANTE de la liste.
+    const retirer = $("#btn-mistake-remove"); if (retirer) retirer.disabled = true;
     removeMistake(mv.currentMode, mv.currentBankIdx);
     mv.list.splice(mv.index, 1);
     // Keep index pointing at the same slot so the next item slides in
@@ -2183,6 +2188,30 @@ function navigateMistake(delta) {
   } else {
     mv.index += delta;
   }
+  renderMistake();
+}
+
+/* Retirer une erreur sans la refaire, ou effacer toutes les erreurs de la matière ouverte
+   (demande d'Alessandro, 17/12/2026 : la pastille stresse certains élèves). Seules les erreurs
+   sont effacées ; les questions vues et les statistiques ne bougent pas. */
+function retirerErreurCourante() {
+  const mv = state.mistakesView;
+  if (!mv || !mv.list[mv.index]) return;
+  const m = mv.list[mv.index];
+  removeMistake(m.mode, m.bankIdx);
+  mv.list.splice(mv.index, 1);
+  renderMistake();
+}
+function effacerToutesErreurs() {
+  const mv = state.mistakesView;
+  if (!mv || !mv.list.length) return;
+  const msg = traduire("Effacer toutes tes erreurs de cette matière ? Elles ne pourront pas être récupérées.");
+  if (!confirm(msg)) return;
+  const all = getAllMistakes();
+  (mv.bankKeys || []).forEach(bk => { delete all[bk]; });
+  mv.list.forEach(m => { delete all[m.mode]; });
+  saveAllMistakes(all);
+  mv.list = [];
   renderMistake();
 }
 
@@ -2407,6 +2436,16 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("#btn-mistake-next")) {
     e.preventDefault();
     navigateMistake(1);
+    return;
+  }
+  if (e.target.closest("#btn-mistake-remove")) {
+    e.preventDefault();
+    retirerErreurCourante();
+    return;
+  }
+  if (e.target.closest("#btn-mistakes-clear")) {
+    e.preventDefault();
+    effacerToutesErreurs();
     return;
   }
   if (e.target.closest("#btn-mistakes-new")) {

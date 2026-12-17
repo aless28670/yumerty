@@ -190,6 +190,10 @@ const I18N = {
     "Suivante →": "Siguiente →",
     "Plus aucune erreur en attente. Bravo !":
       "No te queda ningún fallo pendiente. ¡Enhorabuena!",
+    "Retirer cette question de mes erreurs": "Quitar esta pregunta de mis fallos",
+    "Tout effacer": "Borrarlo todo",
+    "Effacer toutes tes erreurs de cette matière ? Elles ne pourront pas être récupérées.":
+      "¿Borrar todos tus fallos de esta asignatura? No se podrán recuperar.",
     "Tes erreurs": "Tus fallos",
     "Revois les questions ratées ou non répondues, avec leurs justifications complètes.":
       "Repasa las preguntas falladas o sin responder, con sus justificaciones completas.",
@@ -396,6 +400,9 @@ const I18N = {
     "← Précédente": "← Previous",
     "Suivante →": "Next →",
     "Plus aucune erreur en attente. Bravo !": "No mistakes left to review. Well done!",
+    "Retirer cette question de mes erreurs": "Remove this question from my mistakes",
+    "Tout effacer": "Clear all",
+    "Effacer toutes tes erreurs de cette matière ? Elles ne pourront pas être récupérées.": "Clear all your mistakes for this subject? They can't be recovered.",
     "Tes erreurs": "Your mistakes",
     "Revois les questions ratées ou non répondues, avec leurs justifications complètes.": "Review the questions you got wrong or left unanswered, with their full explanations.",
     "Non répondue": "Unanswered",
@@ -468,8 +475,8 @@ const CLE_LANGUE = "yumerty_langue";
 
 /* THÈMES D'ACCUEIL (17/12/2026, décision d'Alessandro) : un NOUVEAU visiteur commence par
    l'accueil dentaire, en anglais ; ensuite son choix de cursus (yumerty_dernier_cursus, js/app.js)
-   et de langue (yumerty_langue) est retenu. ⚠️ PRIVÉ : THEMES_ACCUEIL reste à false tant
-   qu'Alessandro n'a pas dit « oui ». Aperçu sans publier : localStorage.yumerty_apercu_themes = "1". */
+   et de langue (yumerty_langue) est retenu. En ligne depuis le 17/12/2026 ; THEMES_ACCUEIL = false
+   remet l'accueil d'avant (aperçu sans publier : localStorage.yumerty_apercu_themes = "1"). */
 const THEMES_ACCUEIL = true;
 function themesAccueilActifs() {
   if (THEMES_ACCUEIL) return true;
@@ -519,7 +526,7 @@ function langueActuelle() {
     const l = localStorage.getItem(CLE_LANGUE);
     if (l && LANGUES[l] && LANGUES[l].pret) return l;
   } catch (e) {}
-  // Nouveau visiteur : anglais avec les thèmes d'accueil (accueil dentaire par défaut), sinon français.
+  // Repli (stockage refusé) : français. Le cas « nouveau visiteur » est réglé par premiereVisiteThemes().
   return "fr";
 }
 
@@ -579,7 +586,12 @@ function appliquerTraductions(racine) {
     const brut = normaliser(noeud.nodeValue);
     /* N'écrire que si le texte change : réécrire une valeur identique (« Occlusion » →
        « Occlusion ») déclenche l'observateur, qui retraduit, qui réécrit… boucle infinie. */
-    if (table[brut] !== undefined && table[brut] !== noeud.nodeValue) noeud.nodeValue = table[brut];
+    /* On garde l'espace de début et de fin du texte d'origine : sans elle, une phrase coupée
+       par une balise (« …entière. <span>1 128 chapitres</span> suivent… ») se recollait au
+       mot voisin dans la traduction (« subject.1,128 topicsfollow »). */
+    if (table[brut] === undefined) return;
+    const v = (/^\s/.test(noeud.nodeValue) ? " " : "") + table[brut] + (/\s$/.test(noeud.nodeValue) ? " " : "");
+    if (v !== noeud.nodeValue) noeud.nodeValue = v;
   });
   /* Attributs porteurs de texte : le promeneur ci-dessus ne voit que les nœuds de
      texte. « title » s'affiche à la souris, « aria-label » et « aria-placeholder »
