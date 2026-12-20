@@ -244,10 +244,10 @@ td.enonce,td.msgs{white-space:normal;min-width:220px;max-width:420px}
   <section class="vue actif" id="vue-ensemble">
     <div class="grille g6">
       <div class="carte vive"><div class="nom"><span class="pastille"></span>En ligne maintenant</div><div class="mesure" id="k_online">–</div><div class="sous" id="k_online_s">actifs dans les 6 dernières minutes</div></div>
-      <div class="carte"><div class="nom">Visiteurs aujourd'hui</div><div class="mesure" id="k_today">–</div><div class="sous"><span class="var" id="k_today_v"></span></div></div>
+      <div class="carte"><div class="nom">Utilisateurs aujourd'hui</div><div class="mesure" id="k_today">–</div><div class="sous"><span class="var" id="k_today_v"></span></div></div>
       <div class="carte"><div class="nom">Nouveaux aujourd'hui</div><div class="mesure" id="k_nouveaux">–</div><div class="sous" id="k_nouveaux_s"></div></div>
       <div class="carte"><div class="nom">Quiz lancés aujourd'hui</div><div class="mesure" id="k_quiz">–</div><div class="sous" id="k_quiz_s"></div></div>
-      <div class="carte"><div class="nom">Temps moyen aujourd'hui</div><div class="mesure" id="k_temps">–</div><div class="sous" id="k_temps_s">par visiteur, temps actif</div></div>
+      <div class="carte"><div class="nom">Temps moyen aujourd'hui</div><div class="mesure" id="k_temps">–</div><div class="sous" id="k_temps_s">par utilisateur, temps actif</div></div>
       <div class="carte"><div class="nom">Pic de connectés</div><div class="mesure" id="k_pic">–</div><div class="sous" id="k_pic_s"></div></div>
     </div>
 
@@ -259,7 +259,7 @@ td.enonce,td.msgs{white-space:normal;min-width:220px;max-width:420px}
       <header>
         <div><h3>Fréquentation</h3><p id="f_note"></p></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <div class="choix" id="f_mesure"><button data-m="u" class="actif">Visiteurs</button><button data-m="v">Pages vues</button><button data-m="q">Quiz</button><button data-m="t">Temps</button></div>
+          <div class="choix" id="f_mesure"><button data-m="u" class="actif">Utilisateurs</button><button data-m="v">Pages vues</button><button data-m="q">Quiz</button><button data-m="t">Temps</button></div>
           <div class="choix" id="f_periode"><button data-p="30" class="actif">30 jours</button><button data-p="90">90 jours</button><button data-p="semaine">Semaines</button><button data-p="mois">Mois</button></div>
         </div>
       </header>
@@ -288,7 +288,7 @@ td.enonce,td.msgs{white-space:normal;min-width:220px;max-width:420px}
   <!-- ================= AUDIENCE ================= -->
   <section class="vue" id="vue-audience">
     <div class="panneau" style="margin-bottom:var(--e4)">
-      <header><div><h3>Kiné ou dentaire</h3><p>Chaque visiteur est rangé d'après les matières où il a lancé un quiz, sinon d'après le dernier cursus qu'il a ouvert. « Non déterminé » : il n'a fait ni l'un ni l'autre depuis que la mesure existe.</p></div></header>
+      <header><div><h3>Kiné ou dentaire</h3><p>Chaque utilisateur est rangé d'après les matières où il a lancé un quiz, sinon d'après le dernier cursus qu'il a ouvert. « Non déterminé » : il n'a fait ni l'un ni l'autre depuis que la mesure existe.</p></div></header>
       <div class="grille g3" style="margin:0">
         <div><div class="etiq" style="margin-bottom:var(--e3)">Aujourd'hui</div><div class="anneau" id="a_cursus_jour"></div></div>
         <div><div class="etiq" style="margin-bottom:var(--e3)">7 derniers jours</div><div class="anneau" id="a_cursus_semaine"></div></div>
@@ -301,7 +301,7 @@ td.enonce,td.msgs{white-space:normal;min-width:220px;max-width:420px}
         <div class="retention" id="a_retention"></div>
       </div>
       <div class="panneau">
-        <header><div><h3>Assiduité</h3><p>Part des visiteurs du mois qui sont venus cette semaine, et aujourd'hui.</p></div></header>
+        <header><div><h3>Assiduité</h3><p>Part des utilisateurs du mois qui sont venus cette semaine, et aujourd'hui.</p></div></header>
         <div id="a_assiduite"></div>
       </div>
     </div>
@@ -352,12 +352,12 @@ td.enonce,td.msgs{white-space:normal;min-width:220px;max-width:420px}
   <!-- ================= PROVENANCE ================= -->
   <section class="vue" id="vue-provenance">
     <div class="grille g2">
-      <div class="panneau"><header><div><h3>D'où viennent les visiteurs</h3><p>Sur 30 jours : provenance de la première arrivée de chaque personne.</p></div></header><div id="p_mois"></div></div>
-      <div class="panneau"><header><div><h3>Aujourd'hui</h3><p>Provenance des visiteurs du jour.</p></div></header><div id="p_jour"></div></div>
+      <div class="panneau"><header><div><h3>D'où viennent les utilisateurs</h3><p>Sur 30 jours : provenance de la première arrivée de chaque personne.</p></div></header><div id="p_mois"></div></div>
+      <div class="panneau"><header><div><h3>Aujourd'hui</h3><p>Provenance des utilisateurs du jour.</p></div></header><div id="p_jour"></div></div>
     </div>
     <div class="panneau">
       <header><div><h3>Suivre une campagne</h3></div></header>
-      <p style="margin:0;font-size:14px;color:var(--encre-douce);max-width:75ch">Pour mesurer précisément ce qu'apporte un partage, ajoute <span class="mono">?src=nom</span> à la fin du lien que tu donnes. Exemple pour la story du BDE : <span class="mono">https://yumerty.com/?src=kinespana</span>. Les visiteurs arrivés par ce lien apparaissent ici sous « kinespana ». Sans cela, un lien ouvert depuis Instagram est quand même reconnu comme « Instagram ».</p>
+      <p style="margin:0;font-size:14px;color:var(--encre-douce);max-width:75ch">Pour mesurer précisément ce qu'apporte un partage, ajoute <span class="mono">?src=nom</span> à la fin du lien que tu donnes. Exemple pour la story du BDE : <span class="mono">https://yumerty.com/?src=kinespana</span>. Les utilisateurs arrivés par ce lien apparaissent ici sous « kinespana ». Sans cela, un lien ouvert depuis Instagram est quand même reconnu comme « Instagram ».</p>
     </div>
   </section>
 
@@ -365,11 +365,11 @@ td.enonce,td.msgs{white-space:normal;min-width:220px;max-width:420px}
   <section class="vue" id="vue-direct">
     <div class="panneau" style="margin-bottom:var(--e4)">
       <header><div><h3>En ligne maintenant <span class="etiq or" id="d_compte">0</span></h3><p>Actifs dans les 6 dernières minutes.</p></div></header>
-      <div class="defile"><table><thead><tr><th>Visiteur</th><th>Cursus</th><th>Pays</th><th>Ville</th><th>Appareil</th><th>Navigateur</th><th>Langue</th><th>Provenance</th><th class="d">Vu il y a</th></tr></thead><tbody id="t_online"></tbody></table></div>
+      <div class="defile"><table><thead><tr><th>Utilisateur</th><th>Cursus</th><th>Pays</th><th>Ville</th><th>Appareil</th><th>Navigateur</th><th>Langue</th><th>Provenance</th><th class="d">Vu il y a</th></tr></thead><tbody id="t_online"></tbody></table></div>
     </div>
     <div class="panneau">
-      <header><div><h3>Visiteurs des 7 derniers jours <span class="etiq" id="d_compte7">0</span></h3><p>Identifiants anonymes. Clique sur une colonne pour trier.</p></div></header>
-      <div class="defile"><table><thead><tr id="t_users_tete"><th data-tri="id">Visiteur</th><th data-tri="cur">Cursus</th><th data-tri="country">Pays</th><th data-tri="city">Ville</th><th>Appareil</th><th data-tri="visits" class="d">Pages</th><th data-tri="quiz" class="d">Quiz</th><th data-tri="timeMs" class="d">Temps</th><th data-tri="days" class="d">Jours</th><th data-tri="first">Première visite</th><th data-tri="last">Dernière</th></tr></thead><tbody id="t_users"></tbody></table></div>
+      <header><div><h3>Utilisateurs des 7 derniers jours <span class="etiq" id="d_compte7">0</span></h3><p>Identifiants anonymes. Clique sur une colonne pour trier.</p></div></header>
+      <div class="defile"><table><thead><tr id="t_users_tete"><th data-tri="id">Utilisateur</th><th data-tri="cur">Cursus</th><th data-tri="country">Pays</th><th data-tri="city">Ville</th><th>Appareil</th><th data-tri="visits" class="d">Pages</th><th data-tri="quiz" class="d">Quiz</th><th data-tri="timeMs" class="d">Temps</th><th data-tri="days" class="d">Jours</th><th data-tri="first">Première visite</th><th data-tri="last">Dernière</th></tr></thead><tbody id="t_users"></tbody></table></div>
     </div>
   </section>
 
@@ -739,14 +739,14 @@ function peindreEnsemble(s) {
 
   // Repères
   var r = [];
-  r.push(["7 derniers jours", nb(s.weekUnique) + " visiteurs", ""]);
-  r.push(["30 derniers jours", nb(s.moisUnique) + " visiteurs", ""]);
-  r.push(["Depuis l'ouverture", nb(s.totalUnique) + " visiteurs", ""]);
+  r.push(["7 derniers jours", nb(s.weekUnique) + " utilisateurs", ""]);
+  r.push(["30 derniers jours", nb(s.moisUnique) + " utilisateurs", ""]);
+  r.push(["Depuis l'ouverture", nb(s.totalUnique) + " utilisateurs", ""]);
   if (s.moyenne7 != null) r.push(["Moyenne par jour (7 j)", String(s.moyenne7).replace(".", ","), s.moyenne7Prec ? (function () { var e = Math.round((s.moyenne7 - s.moyenne7Prec) / s.moyenne7Prec * 100); return '<span class="var ' + (e > 0 ? "up" : e < 0 ? "down" : "flat") + '">' + (e > 0 ? "▲ +" : e < 0 ? "▼ " : "= ") + e + " %</span>"; })() : ""]);
-  if (s.recordVisiteurs) r.push(["Meilleur jour (7 j)", nb(s.recordVisiteurs) + " visiteurs", '<span class=mut>' + jourLong(s.recordVisiteursJour, s) + "</span>"]);
+  if (s.recordVisiteurs) r.push(["Meilleur jour (7 j)", nb(s.recordVisiteurs) + " utilisateurs", '<span class=mut>' + jourLong(s.recordVisiteursJour, s) + "</span>"]);
   if (s.picSemaine) r.push(["Pic de connectés (7 j)", nb(s.picSemaine), '<span class=mut>' + jourLong(s.picSemaineJour, s) + "</span>"]);
-  r.push(["Temps moyen (7 j)", typeof s.tempsMoyenWeek === "number" ? dur(s.tempsMoyenWeek) : "–", '<span class=mut>par visiteur</span>']);
-  r.push(["Pages par visiteur (7 j)", s.pagesMoyenWeek ? String(s.pagesMoyenWeek).replace(".", ",") : "–", ""]);
+  r.push(["Temps moyen (7 j)", typeof s.tempsMoyenWeek === "number" ? dur(s.tempsMoyenWeek) : "–", '<span class=mut>par utilisateur</span>']);
+  r.push(["Pages par utilisateur (7 j)", s.pagesMoyenWeek ? String(s.pagesMoyenWeek).replace(".", ",") : "–", ""]);
   $("reperes").innerHTML = r.map(function (x) { return '<div class=paire><span>' + x[0] + '</span><span><b>' + x[1] + '</b> ' + x[2] + '</span></div>'; }).join("");
 
   // Semaine et mois en cours, comparés à date égale.
@@ -754,7 +754,7 @@ function peindreEnsemble(s) {
     if (!c) { $(cartes).innerHTML = ""; return; }
     var v = c.variation || {}, connu = !!(c.precedent && c.precedent.jours);
     $(note).textContent = "Du " + jourCourt(c.cle) + " à aujourd'hui (" + c.nbJours + " jour" + (c.nbJours > 1 ? "s" : "") + "), comparé aux " + c.nbJours + " premier" + (c.nbJours > 1 ? "s jours" : " jour") + " " + nom + ".";
-    $(cartes).innerHTML = carteMini(c.uExact ? "Visiteurs" : "Jours-visiteurs", nb(c.u), v.u, connu) + carteMini("Pages vues", nb(c.v), v.v, connu) + carteMini("Quiz", nb(c.q), v.q, connu);
+    $(cartes).innerHTML = carteMini(c.uExact ? "Utilisateurs" : "Jours-utilisateurs", nb(c.u), v.u, connu) + carteMini("Pages vues", nb(c.v), v.v, connu) + carteMini("Quiz", nb(c.q), v.q, connu);
   };
   bloc(s.semaine, "s_cartes", "s_note", "de la semaine précédente");
   bloc(s.moisCourant, "m_cartes", "m_note", "du mois précédent");
@@ -763,17 +763,17 @@ function peindreFrequentation(s) {
   var m = reglages.mesure, p = reglages.periode, parJour = p === "30" || p === "90";
   var liste = parJour ? (s.parJour || []).slice(-Number(p)) : p === "semaine" ? (s.parSemaine || []) : (s.parMois || []);
   var connu = function (e) { return m === "t" ? (parJour ? !!e.ta : (e.nTemps || 0) > 0) : m === "u" ? true : (parJour ? !!e.complet : (e.nMesures || 0) > 0); };
-  var noms = { u: "Visiteurs", v: "Pages vues", q: "Quiz lancés", t: "Temps passé" };
+  var noms = { u: "Utilisateurs", v: "Pages vues", q: "Quiz lancés", t: "Temps passé" };
   var approche = !parJour && m === "u" && liste.some(function (e) { return e.uExact === false; });
   var etiq = liste.map(function (e) { return parJour ? jourCourt(e.cle) : p === "semaine" ? jourCourt(e.cle) : new Date(e.cle + "-15T12:00:00").toLocaleDateString("fr-FR", { month: "short" }); });
   var titres = liste.map(function (e) { return parJour ? new Date(e.cle + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) + (e.enCours ? " (en cours)" : "") : p === "semaine" ? "Semaine du " + jourCourt(e.cle) : new Date(e.cle + "-15T12:00:00").toLocaleDateString("fr-FR", { month: "long", year: "numeric" }); });
-  var series = [{ nom: approche ? "Jours-visiteurs" : noms[m], couleur: "#b9763f", type: parJour ? "aire" : "barres", valeurs: liste.map(function (e) { return connu(e) ? e[m] : null; }) }];
+  var series = [{ nom: approche ? "Jours-utilisateurs" : noms[m], couleur: "#b9763f", type: parJour ? "aire" : "barres", valeurs: liste.map(function (e) { return connu(e) ? e[m] : null; }) }];
   if (parJour && m === "u" && liste.some(function (e) { return e.n != null; }))
     series.push({ nom: "dont nouveaux", couleur: "#8c7a66", couleurBulle: "#cfc8bb", type: "ligne", tirets: true, epaisseur: 1.6, valeurs: liste.map(function (e) { return e.n; }) });
   graphe($("f_graphe"), { etiquettes: etiq, titres: titres, series: series, duree: m === "t",
     fmt: function (v) { return m === "t" ? dur(v) : nb(v); }, fmtAxe: function (v) { return m === "t" ? dur(v) : nb(v); } });
   var total = liste.reduce(function (a, e) { return a + (connu(e) ? (e[m] || 0) : 0); }, 0), inconnus = liste.filter(function (e) { return !connu(e); }).length;
-  $("f_note").textContent = (m === "u" && parJour ? "Personnes distinctes par jour." : m === "u" ? (approche ? "Somme des visiteurs de chaque jour : une personne venue cinq jours compte cinq fois." : "Personnes distinctes sur la période.") : "Total sur la période : " + (m === "t" ? dur(total) : nb(total)) + ".")
+  $("f_note").textContent = (m === "u" && parJour ? "Personnes distinctes par jour." : m === "u" ? (approche ? "Somme des utilisateurs de chaque jour : une personne venue cinq jours compte cinq fois." : "Personnes distinctes sur la période.") : "Total sur la période : " + (m === "t" ? dur(total) : nb(total)) + ".")
     + (inconnus ? " " + inconnus + " période" + (inconnus > 1 ? "s" : "") + " sans mesure (non affichée" + (inconnus > 1 ? "s" : "") + ", ce n'est pas zéro)." : "");
   $("f_legende").innerHTML = series.map(function (se) { return '<span><i style="background:' + se.couleur + '"></i>' + se.nom + '</span>'; }).join("");
 }
@@ -792,7 +792,7 @@ function peindreAudience(s) {
   }).join("");
   var mau = s.moisUnique || 0;
   $("a_assiduite").innerHTML = lignes([["Venus ce mois (30 j)", mau], ["Venus cette semaine (7 j)", s.weekUnique || 0], ["Venus aujourd'hui", s.todayCount || 0]], function (x) { return x; }, false)
-    + '<p class="hint">' + (mau ? pc(s.weekUnique, mau) + " % des visiteurs du mois sont venus cette semaine, " + pc(s.todayCount, mau) + " % aujourd'hui." : "") + '</p>';
+    + '<p class="hint">' + (mau ? pc(s.weekUnique, mau) + " % des utilisateurs du mois sont venus cette semaine, " + pc(s.todayCount, mau) + " % aujourd'hui." : "") + '</p>';
   var pj = (s.parJour || []).slice(-30).filter(function (e) { return e.n != null; });
   if (pj.length) graphe($("a_nouveaux"), { etiquettes: pj.map(function (e) { return jourCourt(e.cle); }), hauteur: 230,
     titres: pj.map(function (e) { return jourLong(e.cle, s); }),
@@ -875,7 +875,7 @@ function peindreDirect(s) {
   $("d_compte7").textContent = nb(u.length);
   $("t_users").innerHTML = u.slice(0, 300).map(function (x) {
     return '<tr><td class=mono>' + sid(x.id) + '</td><td>' + pastilleCursus(x.cur) + '</td><td>' + pays(x.country) + '</td><td>' + esc(x.city) + '</td><td>' + appareil(x) + '</td><td class=d>' + nb(x.visits) + '</td><td class=d>' + nb(x.quiz) + '</td><td class=d>' + (x.joursTemps ? dur(x.timeMs) : "—") + '</td><td class=d>' + x.days + '</td><td class=mut>' + F(x.first) + '</td><td class=mut>' + F(x.last) + '</td></tr>';
-  }).join("") || '<tr><td colspan=11 class="vide">Les visiteurs apparaîtront ici dès la première visite.</td></tr>';
+  }).join("") || '<tr><td colspan=11 class="vide">Les utilisateurs apparaîtront ici dès la première visite.</td></tr>';
 }
 $("t_users_tete").addEventListener("click", function (ev) {
   var th = ev.target.closest("th[data-tri]"); if (!th) return;
@@ -1055,7 +1055,7 @@ async function charger() {
     bandeau(cause
       + " Affichage de l'instantané publié par GitHub le " + F(new Date(i.__instantane).getTime())
       + " (il y a " + age + " min). Les visites de cette période ne sont pas perdues : elles sont "
-      + "mises en file sur l'appareil des visiteurs et renvoyées dès que le direct revient.");
+      + "mises en file sur l'appareil des utilisateurs et renvoyées dès que le direct revient.");
     peindre(i);
     return;
   }
