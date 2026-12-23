@@ -256,12 +256,12 @@ const I18N = {
     "Yumerty — QCU corrigés et justifiés pour étudiants en kinésithérapie":
       "Yumerty — Preguntas tipo test corregidas y justificadas para estudiantes de Fisioterapia",
     "Yumerty — QCU médicaux": "Yumerty — Preguntas médicas tipo test",
-    "Yumerty : plus de 18 000 QCU corrigés et justifiés pour les étudiants en kinésithérapie, de la K1 à la K4. Plus de 30 matières et 470 chapitres, révision chapitre par chapitre et entraînement en conditions d'examen avec barème réaliste.":
-      "Yumerty: más de 18 000 preguntas tipo test corregidas y justificadas para estudiantes de Fisioterapia, de K1 a K4. Más de 30 asignaturas y 470 temas, repaso tema por tema y entrenamiento en condiciones de examen con un baremo realista.",
-    "Plus de 18 000 QCU corrigés et justifiés pour les étudiants en kinésithérapie. Révise chapitre par chapitre, en conditions réelles.":
-      "Más de 18 000 preguntas tipo test corregidas y justificadas para estudiantes de Fisioterapia. Repasa tema por tema, en condiciones reales.",
-    "Plus de 18 000 QCU corrigés et justifiés pour les étudiants en kinésithérapie.":
-      "Más de 18 000 preguntas tipo test corregidas y justificadas para estudiantes de Fisioterapia.",
+    "Yumerty : plus de 19 900 QCU corrigés et justifiés pour les étudiants en kinésithérapie, de la K1 à la K4. Plus de 30 matières et 471 chapitres, révision chapitre par chapitre et entraînement en conditions d'examen avec barème réaliste.":
+      "Yumerty: más de 19 900 preguntas tipo test corregidas y justificadas para estudiantes de Fisioterapia, de K1 a K4. Más de 30 asignaturas y 471 temas, repaso tema por tema y entrenamiento en condiciones de examen con un baremo realista.",
+    "Plus de 19 900 QCU corrigés et justifiés pour les étudiants en kinésithérapie. Révise chapitre par chapitre, en conditions réelles.":
+      "Más de 19 900 preguntas tipo test corregidas y justificadas para estudiantes de Fisioterapia. Repasa tema por tema, en condiciones reales.",
+    "Plus de 19 900 QCU corrigés et justifiés pour les étudiants en kinésithérapie.":
+      "Más de 19 900 preguntas tipo test corregidas y justificadas para estudiantes de Fisioterapia.",
     "QCU kinésithérapie, révision kiné, QCU corrigés, annales kiné, entraînement examen, K1 K2 K3 K4, physiothérapie, QCU justifiés":
       "test fisioterapia, repaso fisioterapia, preguntas corregidas, exámenes de otros años, entrenamiento examen, K1 K2 K3 K4, fisioterapia, preguntas justificadas",
 
@@ -444,9 +444,9 @@ const I18N = {
     "5ème année": "5th year",
     "Yumerty — QCU corrigés et justifiés pour étudiants en kinésithérapie": "Yumerty — Corrected, explained MCQs for physiotherapy students",
     "Yumerty — QCU médicaux": "Yumerty — Medical MCQs",
-    "Yumerty : plus de 18 000 QCU corrigés et justifiés pour les étudiants en kinésithérapie, de la K1 à la K4. Plus de 30 matières et 470 chapitres, révision chapitre par chapitre et entraînement en conditions d'examen avec barème réaliste.": "Yumerty: over 18,000 corrected, explained MCQs for physiotherapy students, from K1 to K4. Over 30 subjects and 470 topics, topic-by-topic revision and practice under exam conditions with realistic marking.",
-    "Plus de 18 000 QCU corrigés et justifiés pour les étudiants en kinésithérapie. Révise chapitre par chapitre, en conditions réelles.": "Over 18,000 corrected, explained MCQs for physiotherapy students. Revise topic by topic, under real conditions.",
-    "Plus de 18 000 QCU corrigés et justifiés pour les étudiants en kinésithérapie.": "Over 18,000 corrected, explained MCQs for physiotherapy students.",
+    "Yumerty : plus de 19 900 QCU corrigés et justifiés pour les étudiants en kinésithérapie, de la K1 à la K4. Plus de 30 matières et 471 chapitres, révision chapitre par chapitre et entraînement en conditions d'examen avec barème réaliste.": "Yumerty: over 19,900 corrected, explained MCQs for physiotherapy students, from K1 to K4. Over 30 subjects and 471 topics, topic-by-topic revision and practice under exam conditions with realistic marking.",
+    "Plus de 19 900 QCU corrigés et justifiés pour les étudiants en kinésithérapie. Révise chapitre par chapitre, en conditions réelles.": "Over 19,900 corrected, explained MCQs for physiotherapy students. Revise topic by topic, under real conditions.",
+    "Plus de 19 900 QCU corrigés et justifiés pour les étudiants en kinésithérapie.": "Over 19,900 corrected, explained MCQs for physiotherapy students.",
     "QCU kinésithérapie, révision kiné, QCU corrigés, annales kiné, entraînement examen, K1 K2 K3 K4, physiothérapie, QCU justifiés": "physiotherapy MCQ, physiotherapy revision, corrected MCQs, physiotherapy past papers, exam practice, K1 K2 K3 K4, physical therapy, explained MCQs",
     "Fermer": "Close",
     "Langue du site": "Site language",
@@ -695,7 +695,7 @@ const ESSAIS_MAX = 3;
   const tenter = () => {
     essai += 1;
     const s = document.createElement("script");
-    s.src = "translations/" + l + "-structure.js?v=9" + (essai > 1 ? "&r=" + essai : "");
+    s.src = "translations/" + l + "-structure.js?v=10" + (essai > 1 ? "&r=" + essai : "");
     s.async = true;
     s.onload = () => {
       TABLE_NORM = null;

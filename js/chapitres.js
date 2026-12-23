@@ -26,7 +26,11 @@ window.CHAPITRES = {
   },
   {
    "id": 7,
-   "nom": "Torticolis congénital et plagiocéphalie"
+   "nom": "Torticolis congénital"
+  },
+  {
+   "id": 8,
+   "nom": "Déformations crâniennes du nourrisson"
   },
   {
    "id": 10,
