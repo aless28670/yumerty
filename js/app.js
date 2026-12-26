@@ -940,7 +940,93 @@ function pickQuestions(mode, length) {
     saveSeenIndices(mode, seen);
   }
 
-  return construireQuestions(bank, chosen);
+  const fiches = fichesMots(bank);
+  return construireQuestions(bank, espacerProches(chosen, i => fiches[i]));
+}
+
+/* Deux questions proches (même fait, posé à l'envers ou autrement) ont leur place dans une matière,
+   mais jamais l'une juste après l'autre : la première donnerait la réponse de la seconde.
+   On compare leurs mots importants, un mot rare dans la matière comptant plus qu'un mot courant,
+   puis on échange des places pour éloigner les proches (6 questions d'écart quand la série le permet).
+   Seuil réglé sur des paires connues en FR, ES et EN : .harmo/annales-remises-1226/essai-espacement.cjs */
+const ECART_PROCHES = 6;
+const SEUIL_PROCHES = 0.12;
+const MOTS_OUTILS = new Set(("indiquez signalez choisissez reponse correcte incorrecte exacte fausse proposition propositions suivantes suivante suivants parmi quelle quelles quels concernant propos affirmation " +
+  "select choose indicate correct incorrect answer following statement statements which what regarding right wrong true false mark these those about " +
+  "indique senale respuesta correcta falsa siguiente siguientes cual cuales sobre afirmacion entre dans avec pour sont cette with from that this para como esta estas elle leur leurs plus their").split(" "));
+/* Une fiche par question de la matière : ses mots importants et leur poids (norme 1). */
+function fichesMots(bank) {
+  const fiches = bank.map(src => {
+    const mots = new Map();
+    const noter = (txt, poids) => {
+      const net = String(txt || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/œ/g, "oe");
+      (net.match(/[a-z0-9]{4,}/g) || []).forEach(m => {
+        if (MOTS_OUTILS.has(m)) return;
+        const r = m.slice(0, 6);
+        if ((mots.get(r) || 0) < poids) mots.set(r, poids);
+      });
+    };
+    noter(src.q, 1);
+    (src.options || []).forEach(o => noter(o.t, o.correct ? 1 : 0.5));
+    return mots;
+  });
+  const freq = new Map();
+  fiches.forEach(f => f.forEach((_, r) => freq.set(r, (freq.get(r) || 0) + 1)));
+  fiches.forEach(f => {
+    let norme = 0;
+    f.forEach((poids, r) => { const v = poids * Math.log(1 + bank.length / freq.get(r)); f.set(r, v); norme += v * v; });
+    norme = Math.sqrt(norme) || 1;
+    f.forEach((v, r) => f.set(r, v / norme));
+  });
+  return fiches;
+}
+function proximite(a, b) {
+  let s = 0;
+  a.forEach((v, r) => { const w = b.get(r); if (w) s += v * w; });
+  return s < SEUIL_PROCHES ? 0 : s;
+}
+/* `ficheDe(x)` rend la fiche d'un élément de la liste ; deux éléments de matières différentes ne se gênent pas
+   (`matiereDe`, facultatif). Rend une nouvelle liste : mêmes éléments, ordre ajusté. */
+function espacerProches(liste, ficheDe, matiereDe) {
+  const n = liste.length;
+  if (n < 3) return liste;
+  const ordre = liste.map((_, k) => k), vus = new Map();
+  const fiches = liste.map(ficheDe), mat = liste.map(x => matiereDe ? matiereDe(x) : 0);
+  const prox = (i, j) => {
+    const k = i < j ? i * n + j : j * n + i;
+    if (!vus.has(k)) vus.set(k, mat[i] === mat[j] && fiches[i] && fiches[j] ? proximite(fiches[i], fiches[j]) : 0);
+    return vus.get(k);
+  };
+  // gêne causée par la question placée en p : plus c'est proche et voisin, plus c'est élevé
+  const gene = p => {
+    let g = 0;
+    for (let d = 1; d <= ECART_PROCHES; d++) {
+      if (p - d >= 0) g += prox(ordre[p], ordre[p - d]) ** 2 / d ** 2;
+      if (p + d < n) g += prox(ordre[p], ordre[p + d]) ** 2 / d ** 2;
+    }
+    return g;
+  };
+  const echanger = (p, q) => { const x = ordre[p]; ordre[p] = ordre[q]; ordre[q] = x; };
+  for (let tour = 0; tour < 4; tour++) {
+    let mieux = false;
+    for (let p = 0; p < n; p++) {
+      if (!gene(p)) continue;
+      const depart = Math.floor(Math.random() * n);
+      let choix = -1, gain = 1e-9;
+      for (let k = 0; k < n; k++) {
+        const q = (depart + k) % n;
+        if (q === p) continue;
+        const avant = gene(p) + gene(q);
+        echanger(p, q);
+        const g = avant - gene(p) - gene(q);
+        echanger(p, q);
+        if (g > gain) { gain = g; choix = q; }
+      }
+      if (choix >= 0) { echanger(p, choix); mieux = true; }
+    }
+    if (!mieux) break;
+  }
+  return ordre.map(k => liste[k]);
 }
 
 /* Met en forme les questions tirées, avec un ordre de propositions mélangé pour chacune.
@@ -2007,7 +2093,11 @@ function openMistakesViewForBanks(bankKeys, matiereKey) {
   });
   list.sort((a, b) => b.ts - a.ts);
   if (list.length === 0) return;
-  state.mistakesView = { matiereKey, bankKeys, list, index: 0 };
+  // les plus récentes d'abord, sauf deux questions proches, que l'on éloigne
+  const fiches = {};
+  bankKeys.forEach(b => { if (QUESTIONS[b]) fiches[b] = fichesMots(QUESTIONS[b]); });
+  const espacee = espacerProches(list, m => fiches[m.mode] && fiches[m.mode][m.bankIdx], m => m.mode);
+  state.mistakesView = { matiereKey, bankKeys, list: espacee, index: 0 };
   showScreen("mistakes");
   renderMistake();
 }
