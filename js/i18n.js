@@ -253,17 +253,18 @@ const I18N = {
     "5ème année": "5.º curso",
 
     /* ---------- Onglet du navigateur et partage ---------- */
-    "Yumerty — QCU corrigés et justifiés pour étudiants en kinésithérapie":
-      "Yumerty — Preguntas tipo test corregidas y justificadas para estudiantes de Fisioterapia",
-    "Yumerty — QCU médicaux": "Yumerty — Preguntas médicas tipo test",
-    "Yumerty : plus de 19 900 QCU corrigés et justifiés pour les étudiants en kinésithérapie, de la K1 à la K4. Plus de 30 matières et 471 chapitres, révision chapitre par chapitre et entraînement en conditions d'examen avec barème réaliste.":
-      "Yumerty: más de 19 900 preguntas tipo test corregidas y justificadas para estudiantes de Fisioterapia, de K1 a K4. Más de 30 asignaturas y 471 temas, repaso tema por tema y entrenamiento en condiciones de examen con un baremo realista.",
-    "Plus de 19 900 QCU corrigés et justifiés pour les étudiants en kinésithérapie. Révise chapitre par chapitre, en conditions réelles.":
-      "Más de 19 900 preguntas tipo test corregidas y justificadas para estudiantes de Fisioterapia. Repasa tema por tema, en condiciones reales.",
-    "Plus de 19 900 QCU corrigés et justifiés pour les étudiants en kinésithérapie.":
-      "Más de 19 900 preguntas tipo test corregidas y justificadas para estudiantes de Fisioterapia.",
-    "QCU kinésithérapie, révision kiné, QCU corrigés, annales kiné, entraînement examen, K1 K2 K3 K4, physiothérapie, QCU justifiés":
-      "test fisioterapia, repaso fisioterapia, preguntas corregidas, exámenes de otros años, entrenamiento examen, K1 K2 K3 K4, fisioterapia, preguntas justificadas",
+    "Yumerty — QCU corrigés et justifiés pour étudiants en dentaire et en kiné":
+      "Yumerty — Preguntas tipo test corregidas para Odontología y Fisioterapia",
+    "Yumerty — QCU de dentaire et de kiné":
+      "Yumerty — Preguntas tipo test de Odontología y Fisioterapia",
+    "Plus de 45 000 QCU corrigés et justifiés pour les étudiants en dentaire (D1 à D5) et en kinésithérapie (K1 à K4). Révise chapitre par chapitre et entraîne-toi en conditions d'examen.":
+      "Más de 45 000 preguntas tipo test corregidas y justificadas para estudiantes de Odontología (D1 a D5) y Fisioterapia (K1 a K4). Repasa tema por tema y entrénate en condiciones de examen.",
+    "Plus de 45 000 QCU corrigés et justifiés pour les étudiants en dentaire et en kinésithérapie. Révise chapitre par chapitre, en conditions réelles.":
+      "Más de 45 000 preguntas tipo test corregidas y justificadas para estudiantes de Odontología y Fisioterapia. Repasa tema por tema, en condiciones reales.",
+    "Plus de 45 000 QCU corrigés et justifiés pour les étudiants en dentaire et en kinésithérapie.":
+      "Más de 45 000 preguntas tipo test corregidas y justificadas para estudiantes de Odontología y Fisioterapia.",
+    "QCU dentaire, QCU kinésithérapie, révision dentaire, révision kiné, QCU corrigés, annales, entraînement examen, D1 D2 D3 D4 D5, K1 K2 K3 K4":
+      "test odontología, test fisioterapia, repaso odontología, preguntas corregidas, exámenes de otros años, entrenamiento examen, D1 D2 D3 D4 D5, K1 K2 K3 K4",
 
     /* ---------- Libellés lus par les lecteurs d'écran ---------- */
     "Fermer": "Cerrar",
@@ -442,12 +443,18 @@ const I18N = {
     "3ème année": "3rd year",
     "4ème année": "4th year",
     "5ème année": "5th year",
-    "Yumerty — QCU corrigés et justifiés pour étudiants en kinésithérapie": "Yumerty — Corrected, explained MCQs for physiotherapy students",
-    "Yumerty — QCU médicaux": "Yumerty — Medical MCQs",
-    "Yumerty : plus de 19 900 QCU corrigés et justifiés pour les étudiants en kinésithérapie, de la K1 à la K4. Plus de 30 matières et 471 chapitres, révision chapitre par chapitre et entraînement en conditions d'examen avec barème réaliste.": "Yumerty: over 19,900 corrected, explained MCQs for physiotherapy students, from K1 to K4. Over 30 subjects and 471 topics, topic-by-topic revision and practice under exam conditions with realistic marking.",
-    "Plus de 19 900 QCU corrigés et justifiés pour les étudiants en kinésithérapie. Révise chapitre par chapitre, en conditions réelles.": "Over 19,900 corrected, explained MCQs for physiotherapy students. Revise topic by topic, under real conditions.",
-    "Plus de 19 900 QCU corrigés et justifiés pour les étudiants en kinésithérapie.": "Over 19,900 corrected, explained MCQs for physiotherapy students.",
-    "QCU kinésithérapie, révision kiné, QCU corrigés, annales kiné, entraînement examen, K1 K2 K3 K4, physiothérapie, QCU justifiés": "physiotherapy MCQ, physiotherapy revision, corrected MCQs, physiotherapy past papers, exam practice, K1 K2 K3 K4, physical therapy, explained MCQs",
+    "Yumerty — QCU corrigés et justifiés pour étudiants en dentaire et en kiné":
+      "Yumerty — Corrected, explained MCQs for dentistry and physiotherapy",
+    "Yumerty — QCU de dentaire et de kiné":
+      "Yumerty — Dentistry and physiotherapy MCQs",
+    "Plus de 45 000 QCU corrigés et justifiés pour les étudiants en dentaire (D1 à D5) et en kinésithérapie (K1 à K4). Révise chapitre par chapitre et entraîne-toi en conditions d'examen.":
+      "Over 45,000 corrected, explained MCQs for dentistry (D1 to D5) and physiotherapy (K1 to K4) students. Revise topic by topic and practise under exam conditions.",
+    "Plus de 45 000 QCU corrigés et justifiés pour les étudiants en dentaire et en kinésithérapie. Révise chapitre par chapitre, en conditions réelles.":
+      "Over 45,000 corrected, explained MCQs for dentistry and physiotherapy students. Revise topic by topic, under real conditions.",
+    "Plus de 45 000 QCU corrigés et justifiés pour les étudiants en dentaire et en kinésithérapie.":
+      "Over 45,000 corrected, explained MCQs for dentistry and physiotherapy students.",
+    "QCU dentaire, QCU kinésithérapie, révision dentaire, révision kiné, QCU corrigés, annales, entraînement examen, D1 D2 D3 D4 D5, K1 K2 K3 K4":
+      "dentistry MCQ, physiotherapy MCQ, dental revision, corrected MCQs, past papers, exam practice, D1 D2 D3 D4 D5, K1 K2 K3 K4",
     "Fermer": "Close",
     "Langue du site": "Site language",
     "{n} QCU corrigés, un entraînement réaliste et un suivi de tes erreurs pour progresser plus vite.": "{n} corrected MCQs, realistic practice and mistake tracking to help you progress faster.",
