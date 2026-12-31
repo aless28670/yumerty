@@ -1016,23 +1016,23 @@ window.CHAPITRES = {
   },
   {
    "id": 3,
-   "nom": "La physiothérapie comme sciences"
+   "nom": "La physiothérapie en tant que science"
   },
   {
    "id": 4,
-   "nom": "Le kinésithérapeute dans le parcours de soins"
+   "nom": "Le physiothérapeute, agent de santé dans un contexte interprofessionnel"
   },
   {
    "id": 5,
-   "nom": "Anamnese"
+   "nom": "Entretien clinique et anamnèse"
   },
   {
    "id": 6,
-   "nom": "Raisonement clinique Partie 2"
+   "nom": "Raisonnement clinique — partie 1"
   },
   {
    "id": 7,
-   "nom": "Raisonement clinique partie 1"
+   "nom": "Raisonnement clinique — partie 2"
   },
   {
    "id": 8,
@@ -1048,7 +1048,7 @@ window.CHAPITRES = {
   },
   {
    "id": 11,
-   "nom": "Efets physiologiques kine respi"
+   "nom": "Effets physiologiques de la kinésithérapie respiratoire"
   },
   {
    "id": 12,
